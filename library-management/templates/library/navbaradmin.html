@@ -1,0 +1,236 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="/afterlogin">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <span>PDN</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#adminNavbar"
+                aria-controls="adminNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- Navbar -->
+        <div class="collapse navbar-collapse" id="adminNavbar">
+
+            <ul class="navbar-nav ms-auto">
+
+                <!-- Dashboard -->
+                <li class="nav-item">
+                    <a class="nav-link" href="/afterlogin">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <!-- Books -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        <i class="fa-solid fa-book"></i>
+                        Books
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="/addbook">
+                                <i class="fa-solid fa-plus"></i>
+                                Add Book
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/viewbook">
+                                <i class="fa-solid fa-book-open"></i>
+                                View Books
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- Students -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        <i class="fa-solid fa-users"></i>
+                        Students
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="/viewstudent">
+                                <i class="fa-solid fa-user-graduate"></i>
+                                View Students
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- Issue Books -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        <i class="fa-solid fa-handshake"></i>
+                        Issue Books
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="/issuebook">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Issue Book
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/viewissuedbook">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                                Issued Books
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- AI Tools -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        <i class="fa-solid fa-robot"></i>
+                        AI Tools
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="{% url 'ai_search' %}">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                AI Search
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/ai/semantic-search/">
+                                <i class="fa-solid fa-brain"></i>
+                                Semantic Search
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/ai/chatbot/">
+                                <i class="fa-solid fa-robot"></i>
+                                AI Chatbot
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/ai/analytics/">
+                                <i class="fa-solid fa-chart-column"></i>
+                                AI Analytics
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- Profile -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        <i class="fa-solid fa-circle-user"></i>
+
+                        {{ request.user.first_name }}
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="{% url 'adminprofile' %}">
+                                <i class="fa-solid fa-user"></i>
+                                My Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="{% url 'logout' %}">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- Theme -->
+                <li class="nav-item ms-2">
+
+                    <button class="btn btn-outline-light" id="themeToggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>

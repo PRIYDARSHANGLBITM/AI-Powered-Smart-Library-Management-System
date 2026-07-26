@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Semantic Search</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<style>
+
+body{
+    background:#f4f7fb;
+}
+
+.page{
+    margin-top:110px;
+    margin-bottom:60px;
+}
+
+.main-card{
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.page-title{
+    color:#2563EB;
+    font-weight:700;
+}
+
+.search-input{
+    border-radius:12px 0 0 12px;
+    padding:14px;
+}
+
+.search-btn{
+    background:#2563EB;
+    color:#fff;
+    border:none;
+    border-radius:0 12px 12px 0;
+}
+
+.search-btn:hover{
+    background:#1E40AF;
+    color:#fff;
+}
+
+.example-badge{
+    margin:4px;
+    font-size:13px;
+}
+
+.section-title{
+    color:#2563EB;
+    font-weight:700;
+    margin-top:35px;
+    margin-bottom:20px;
+}
+
+.book-card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    height:100%;
+}
+
+.book-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 25px rgba(37,99,235,.15);
+}
+
+.book-cover{
+    height:240px;
+    object-fit:cover;
+}
+
+.book-title{
+    color:#2563EB;
+    font-weight:700;
+}
+
+.book-info{
+    margin-bottom:8px;
+}
+
+.btn-summary{
+    background:#F59E0B;
+    color:#fff;
+    border:none;
+}
+
+.btn-summary:hover{
+    background:#D97706;
+    color:#fff;
+}
+
+.btn-recommend{
+    background:#14B8A6;
+    color:#fff;
+    border:none;
+}
+
+.btn-recommend:hover{
+    background:#0F9C8A;
+    color:#fff;
+}
+
+.empty-box{
+    background:#fff;
+    border-radius:18px;
+    padding:50px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% if request.user.groups.all.0.name == "ADMIN" %}
+{% include "library/navbaradmin.html" %}
+{% else %}
+{% include "library/navbarstudent.html" %}
+{% endif %}
+
+<div class="container page">
+
+<div class="main-card">
+
+<h2 class="page-title text-center mb-4">
+
+<i class="fa-solid fa-brain"></i>
+
+AI Semantic Search
+
+</h2>
+
+<form method="GET">
+
+<div class="input-group input-group-lg">
+
+<input
+type="text"
+class="form-control search-input"
+name="q"
+placeholder="Example: Beginner Python books under 300 pages"
+value="{{ query }}">
+
+<button class="btn search-btn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</div>
+
+</form>
+
+<hr>
+
+<h6 class="text-secondary">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+Example Queries
+
+</h6>
+
+<div class="mt-2">
+
+<span class="badge bg-primary example-badge">History books</span>
+
+<span class="badge bg-success example-badge">Python books</span>
+
+<span class="badge bg-dark example-badge">Java books</span>
+
+<span class="badge bg-warning text-dark example-badge">Books by James Clear</span>
+
+<span class="badge bg-danger example-badge">AI books under 300 pages</span>
+
+<span class="badge bg-info text-dark example-badge">Beginner Python books</span>
+
+</div>
+
+</div>
+
+{% if books %}
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+
+<h3 class="section-title mb-0">
+
+<i class="fa-solid fa-book-open"></i>
+
+Search Results
+
+</h3>
+
+<span class="badge bg-success fs-6">
+
+{{ books|length }} Book{{ books|length|pluralize }} Found
+
+</span>
+
+</div>
+
+<div class="row">
+
+{% for book in books %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card book-card">
+
+{% if book.cover %}
+
+<img src="{{ book.cover.url }}"
+class="card-img-top book-cover">
+
+{% else %}
+
+<img src="{% static 'images/default-book.jpg' %}"
+class="card-img-top book-cover">
+
+{% endif %}
+
+<div class="card-body d-flex flex-column">
+
+<h5 class="book-title">
+
+{{ book.name }}
+
+</h5>
+
+<p class="book-info">
+
+<b><i class="fa-solid fa-user"></i> Author :</b>
+
+{{ book.author }}
+
+</p>
+
+<p class="book-info">
+
+<b><i class="fa-solid fa-layer-group"></i> Category :</b>
+
+<span class="badge bg-info">
+
+{{ book.category }}
+
+</span>
+
+</p>
+
+<p class="book-info">
+
+<b><i class="fa-solid fa-language"></i> Language :</b>
+
+{{ book.language }}
+
+</p>
+
+<p class="book-info">
+
+<b><i class="fa-solid fa-file"></i> Pages :</b>
+
+{{ book.pages }}
+
+</p>
+
+<p class="book-info">
+
+<b><i class="fa-solid fa-chart-line"></i> Difficulty :</b>
+
+<span class="badge bg-secondary">
+
+{{ book.difficulty }}
+
+</span>
+
+</p>
+
+<p class="text-muted">
+
+{{ book.description|truncatewords:18 }}
+
+</p>
+
+<div class="d-grid gap-2 mt-auto">
+
+<a href="{% url 'recommend_books' book.id %}"
+class="btn btn-recommend">
+
+🤖 AI Recommendation
+
+</a>
+
+<a href="{% url 'book_summary' book.id %}"
+class="btn btn-summary">
+
+📖 AI Summary
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% elif query %}
+
+<div class="empty-box mt-4">
+
+<i class="fa-solid fa-book-open fa-4x text-secondary mb-3"></i>
+
+<h3>
+
+No Books Found
+
+</h3>
+
+<p class="text-muted">
+
+No books matched your search for
+
+<b>"{{ query }}"</b>
+
+</p>
+
+<p class="text-muted">
+
+Try searching with keywords like
+
+<strong>Python, Java, History, AI, Machine Learning, Beginner Books</strong>
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% include "library/footer.html" %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
